@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rdr2-gallery"
+version = "0.1.0"
+description = "Live local gallery for Red Dead Redemption 2 in-game photos"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["Flask>=3.0", "Pillow>=10.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+rdr2-gallery = "rdr2gallery.server:main"
+
+[tool.setuptools.packages.find]
+include = ["rdr2gallery*"]
+
+[tool.setuptools.package-data]
+rdr2gallery = ["templates/*.html"]
